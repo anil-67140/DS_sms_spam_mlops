@@ -24,7 +24,7 @@ try_tab, compare_tab, data_tab, error_tab = st.tabs(["Try it", "Model comparison
 with try_tab:
     model = st.selectbox("Model", available_models())
     if "DistilBERT" not in available_models():
-        st.info("DistilBERT weights are not installed, so only the classical models are listed. See the README.")
+            st.info("DistilBERT is not set up, so only the classical models are listed. See the README.")
     text = st.text_area("Message", "URGENT! You have won a £900 prize. Call 09061701461 now to claim.")
     if st.button("Check message", type="primary") and text.strip():
         result = predict([text], model)[0]

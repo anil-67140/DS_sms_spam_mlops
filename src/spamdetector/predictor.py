@@ -2,6 +2,7 @@
 
 import os
 from functools import cache
+from importlib.util import find_spec
 from pathlib import Path
 
 import joblib
@@ -21,6 +22,8 @@ def bert_source() -> str | None:
     The weights are too large for git. Set SPAM_BERT_PATH to a local folder or a Hugging Face model id,
     or copy model.safetensors into the artifacts folder.
     """
+    if not (find_spec("torch") and find_spec("transformers")):
+      return None
     if custom := os.getenv("SPAM_BERT_PATH"):
         return custom
     local = ARTIFACTS / "models" / "distilbert"

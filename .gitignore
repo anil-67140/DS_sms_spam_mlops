@@ -18,3 +18,10 @@ reports/*.csv
 reports/*.html
 .env
 kaggle.json
+
+# Ignore large model weight files
+*.safetensors
+*.bin
+*.pt
+*.pth
+
